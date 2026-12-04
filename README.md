@@ -397,3 +397,16 @@ The GUIDO Scale aims to become a reference framework for organizations navigatin
 This project is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
 
 © 2026 Guido Miranda Mercado
+
+## Experimental repository signals (sdd-signals/1)
+
+Run `guido profile . --revision FULL_SHA --junit tests.xml --output-dir ../report`
+against a frozen SPECTRA snapshot. Supply JUnit from that same revision.
+The revision is a caller assertion. Digests identify inputs without authenticating them.
+The adapter expects numbered Markdown layers 03, 04 and 11 and AC identifiers in
+JUnit names. Only explicitly named INV identifiers count. Failures take precedence
+over skips and passes. Multiple tests never increase the denominator. Compare
+reports only for matching scope hashes and rubric versions. Review assertions,
+untagged tests and omitted requirements independently. The Spanish Markdown
+and JSON outputs are experimental signals alongside the existing diagnostic
+protocol. They do not award maturity, certify acceptance or change audit policy.
