@@ -93,6 +93,11 @@ def main(argv=None):
     cmd = sub.add_parser("audit", help="Audit a local repository without modifying it")
     cmd.add_argument("repository", type=Path)
     cmd.add_argument("--output-dir", type=Path, help="Write audit.json and audit.md outside the repository")
+    profile = sub.add_parser("profile", help="Experimental SPECTRA and JUnit signals")
+    profile.add_argument("repository", type=Path)
+    profile.add_argument("--junit", required=True, type=Path)
+    profile.add_argument("--revision", required=True)
+    profile.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args(argv)
     root = args.repository.expanduser().resolve()
     if not root.is_dir():
@@ -102,6 +107,10 @@ def main(argv=None):
         if out == root or root in out.parents:
             parser.error("Output directory must be outside the audited repository")
         out.mkdir(parents=True, exist_ok=True)
+    if args.command == "profile":
+        from .profile import write, render
+        print(render(write(root,args.junit,args.revision,args.output_dir)))
+        return 0
     report = audit(root)
     if args.output_dir:
         (out / "audit.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
