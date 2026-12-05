@@ -27,3 +27,7 @@ Read docs/evaluating-sdd-repositories.md and docs/calibration-v0.1.md before
 an assessment. Never run target code or inspect a reserved oracle as part of a
 blind builder session. Missing evidence and invalid runs are not behavioral
 failures. Human approval, schema validity and behavioral evidence are distinct.
+
+## INV-SDD-001 · Required change workflow
+
+For every improvement or correction follow [Spec Kit and Harness Engineering](docs/sdd-change-policy.md) before editing implementation. Load affected Spectra rules and local checks only. Use /harness or /harnes where supported. Preserve stricter instructions and human approvals.
