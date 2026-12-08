@@ -93,12 +93,28 @@ def main(argv=None):
     cmd = sub.add_parser("audit", help="Audit a local repository without modifying it")
     cmd.add_argument("repository", type=Path)
     cmd.add_argument("--output-dir", type=Path, help="Write audit.json and audit.md outside the repository")
+    compare_cmd = sub.add_parser("compare", help="Compare compatible SIAES diagnostic baselines")
+    compare_cmd.add_argument("before", type=Path)
+    compare_cmd.add_argument("after", type=Path)
+    compare_cmd.add_argument("--output", type=Path)
     profile = sub.add_parser("profile", help="Experimental SPECTRA and JUnit signals")
     profile.add_argument("repository", type=Path)
     profile.add_argument("--junit", required=True, type=Path)
     profile.add_argument("--revision", required=True)
     profile.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args(argv)
+    if args.command == "compare":
+        from .baseline import compare as compare_baselines, load as load_baseline
+        try:
+            result = compare_baselines(load_baseline(args.before), load_baseline(args.after))
+        except (ValueError, OSError, json.JSONDecodeError) as error:
+            parser.error(str(error))
+        rendered = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
+        if args.output:
+            args.output.expanduser().resolve().write_text(rendered, encoding="utf-8")
+        else:
+            print(rendered, end="")
+        return 0
     root = args.repository.expanduser().resolve()
     if not root.is_dir():
         parser.error(f"Repository is not a directory: {root}")
