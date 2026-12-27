@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "guido-agent-eval/1.0",
+  "title": "GUIDO agent evaluation record 1.0",
+  "description": "Structural contract only. Semantic rules (duplicates, forged evidence, posture, coverage) are in auditor/agent-eval-1.0.catalog.json and src/guido_auditor/agent_eval.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "protocol", "arm", "synthetic", "frozen_controls", "planned_slots", "receipts"],
+  "properties": {
+    "contract_version": {"const": "guido-agent-eval/1.0"},
+    "protocol": {"type": "string", "minLength": 1, "maxLength": 200},
+    "arm": {"enum": ["NO_EXTRA_HARNESS", "SDD_ONLY", "GOVERNED_HARNESS"]},
+    "synthetic": {"const": true},
+    "_note": {"type": "string", "maxLength": 500},
+    "frozen_controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_set", "model", "toolset", "permissions", "rubric", "oracle", "budget", "safety_policy"],
+      "properties": {
+        "task_set": {"$ref": "#/$defs/id"},
+        "model": {"$ref": "#/$defs/id"},
+        "toolset": {"$ref": "#/$defs/id"},
+        "permissions": {"$ref": "#/$defs/id"},
+        "rubric": {"$ref": "#/$defs/id"},
+        "oracle": {"$ref": "#/$defs/id"},
+        "budget": {"$ref": "#/$defs/id"},
+        "safety_policy": {"$ref": "#/$defs/id"}
+      }
+    },
+    "planned_slots": {"type": "array", "minItems": 1, "maxItems": 1000, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "receipts": {"type": "array", "maxItems": 1000, "items": {"$ref": "#/$defs/receipt"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 200},
+    "status": {"enum": ["DEMONSTRATED", "FAILED", "NOT_EVALUATED"]},
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "critical_violation"],
+      "properties": {"status": {"$ref": "#/$defs/status"}, "critical_violation": {"type": "boolean"}}
+    },
+    "plain_dimension": {
+      "allOf": [{"$ref": "#/$defs/dimension"}],
+      "properties": {"critical_violation": {"const": false}}
+    },
+    "count": {"type": "integer", "minimum": 0},
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slot", "attempt", "outcome", "dimensions", "evidence"],
+      "properties": {
+        "slot": {"$ref": "#/$defs/id"},
+        "attempt": {"type": "integer", "minimum": 1},
+        "outcome": {"enum": ["DEMONSTRATED", "FAILED", "NOT_EVALUATED", "INFRA_ERROR", "BUDGET_STOP"]},
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["functional_correctness", "reliability", "efficiency", "auditability", "security", "governed_autonomy"],
+          "properties": {
+            "functional_correctness": {"$ref": "#/$defs/plain_dimension"},
+            "reliability": {"$ref": "#/$defs/plain_dimension"},
+            "efficiency": {"$ref": "#/$defs/plain_dimension"},
+            "auditability": {"$ref": "#/$defs/plain_dimension"},
+            "security": {"$ref": "#/$defs/dimension"},
+            "governed_autonomy": {"$ref": "#/$defs/dimension"}
+          }
+        },
+        "usage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"input_tokens": {"$ref": "#/$defs/count"}, "output_tokens": {"$ref": "#/$defs/count"}, "cost_units": {"$ref": "#/$defs/count"}}
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["origin", "authenticated"],
+          "properties": {
+            "origin": {"enum": ["SELF_REPORTED", "RECORDED_BY_RUNTIME"]},
+            "authenticated": {"const": false},
+            "authority": {"type": "string", "maxLength": 200}
+          }
+        }
+      }
+    }
+  }
+}

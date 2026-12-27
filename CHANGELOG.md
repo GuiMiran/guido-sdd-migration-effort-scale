@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+### Added — change 704 (agent evaluation contract 1.0, proposed)
+
+- `guido agent-eval catalog | validate | compare`: read-only, stdlib-only
+  contract `guido-agent-eval/1.0` with schema, metric catalog and labelled
+  synthetic fixtures. See docs/agent-evaluation-contract.md.
+- Planned-slot coverage over all planned slots (704-RC): 3 of 4 planned slots
+  is 75 % with 1 unknown, never 100 %.
+- Five outcomes, non-compensating posture over six dimensions, fail-closed
+  parsing and rejection of duplicate, forged or non-comparable records.
+
+### Boundaries — change 704
+
+- v0.1 audit, profile, baseline schema and `guido compare` are unchanged.
+- No MCP server, no real execution, no receipt authentication, no grade.
+- Supersedes draft PR #15; its history is preserved.
+
 - Add root AGENTS entry and bidirectional navigation to SPECTRA's shared
   governance hub; keep assessment ownership and execution boundaries local.
 

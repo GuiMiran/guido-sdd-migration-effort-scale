@@ -97,12 +97,36 @@ def main(argv=None):
     compare_cmd.add_argument("before", type=Path)
     compare_cmd.add_argument("after", type=Path)
     compare_cmd.add_argument("--output", type=Path)
+    agent_eval = sub.add_parser("agent-eval", help="Read-only guido-agent-eval/1.0 contract (change 704)")
+    agent_sub = agent_eval.add_subparsers(dest="agent_command", required=True)
+    agent_sub.add_parser("catalog", help="Print the contract catalog")
+    agent_validate = agent_sub.add_parser("validate", help="Validate one record and print its summary")
+    agent_validate.add_argument("record", type=Path)
+    agent_compare = agent_sub.add_parser("compare", help="Compare two or three matched arm records")
+    agent_compare.add_argument("records", type=Path, nargs="+")
     profile = sub.add_parser("profile", help="Experimental SPECTRA and JUnit signals")
     profile.add_argument("repository", type=Path)
     profile.add_argument("--junit", required=True, type=Path)
     profile.add_argument("--revision", required=True)
     profile.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args(argv)
+    if args.command == "agent-eval":
+        from . import agent_eval
+        try:
+            if args.agent_command == "catalog":
+                result = agent_eval.catalog()
+            elif args.agent_command == "validate":
+                result = agent_eval.summarise(agent_eval.load(args.record))
+            else:
+                result = agent_eval.compare([agent_eval.load(path) for path in args.records])
+        except agent_eval.AgentEvalError as error:
+            print(f"agent-eval: {error}", file=sys.stderr)
+            return 2
+        except OSError as error:
+            print(f"agent-eval: SCHEMA: cannot read input: {error}", file=sys.stderr)
+            return 2
+        print(json.dumps(result, indent=2, ensure_ascii=False, sort_keys=True))
+        return 0
     if args.command == "compare":
         from .baseline import compare as compare_baselines, load as load_baseline
         try:

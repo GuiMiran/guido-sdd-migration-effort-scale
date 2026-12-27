@@ -1,0 +1,140 @@
+{
+  "_note": "v0.1 outputs captured from main d44f6c64b41e02aa656158b6e9dcbca815221bbb before change 704 code. Used by tests/test_agent_eval.py to prove v0.1 is unchanged.",
+  "audit": {
+    "agent": "sdd-auditor",
+    "agent_version": "0.1.0",
+    "checks": [
+      {
+        "dimension": "documentation",
+        "evidence": [
+          "README.md"
+        ],
+        "evidence_count": 1,
+        "id": "project_readme",
+        "label": "Project README",
+        "recommendation": null,
+        "status": "observed"
+      },
+      {
+        "dimension": "documentation",
+        "evidence": [
+          "specs/001-a/spec.md"
+        ],
+        "evidence_count": 1,
+        "id": "specifications",
+        "label": "Versioned specifications",
+        "recommendation": null,
+        "status": "observed"
+      },
+      {
+        "dimension": "governance",
+        "evidence": [],
+        "evidence_count": 0,
+        "id": "contribution_policy",
+        "label": "Contribution guidance",
+        "recommendation": "Document the contribution and review process in CONTRIBUTING.md.",
+        "status": "no_evidence"
+      },
+      {
+        "dimension": "governance",
+        "evidence": [],
+        "evidence_count": 0,
+        "id": "security_policy",
+        "label": "Security policy",
+        "recommendation": "Document security reporting in SECURITY.md.",
+        "status": "no_evidence"
+      },
+      {
+        "dimension": "automation",
+        "evidence": [],
+        "evidence_count": 0,
+        "id": "ci_workflow",
+        "label": "CI workflow",
+        "recommendation": "Add a CI workflow that checks the repository on pull requests.",
+        "status": "no_evidence"
+      },
+      {
+        "dimension": "quality",
+        "evidence": [
+          "tests/test_a.py"
+        ],
+        "evidence_count": 1,
+        "id": "tests",
+        "label": "Versioned tests",
+        "recommendation": null,
+        "status": "observed"
+      },
+      {
+        "dimension": "agents",
+        "evidence": [
+          "AGENTS.md"
+        ],
+        "evidence_count": 1,
+        "id": "agent_contract",
+        "label": "Agent instructions or contract",
+        "recommendation": null,
+        "status": "observed"
+      },
+      {
+        "dimension": "traceability",
+        "evidence": [],
+        "evidence_count": 0,
+        "id": "trace_map",
+        "label": "Explicit trace mapping",
+        "recommendation": "Record explicit links between requirements, code, tests and evidence.",
+        "status": "no_evidence"
+      }
+    ],
+    "guido_scale": {
+      "migration_effort": null,
+      "organizational_level": null,
+      "reason": "Process, culture, adoption and actual practices require human assessment."
+    },
+    "repository": {
+      "commit": null,
+      "files_inspected": 4,
+      "path": "<tmp>"
+    },
+    "schema_version": "1.0",
+    "scope": "Repository file presence only; observed does not imply quality or enforcement.",
+    "summary": {
+      "no_evidence": 4,
+      "observed": 4
+    }
+  },
+  "baseline_compare": {
+    "assessment": {
+      "protocol": "calibration-v0.1",
+      "rubric": "GUIDO-v0.1",
+      "scope": "spectra governance"
+    },
+    "changes": {
+      "traceability": {
+        "from_evidence": [],
+        "from_limitations": [
+          "pending review"
+        ],
+        "from_status": "NOT_ASSESSED",
+        "to_evidence": [
+          "TRACE-001"
+        ],
+        "to_limitations": [],
+        "to_status": "OBSERVED"
+      }
+    },
+    "compatible": true,
+    "evaluator_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "interpretation": "Diagnostic delta only; no global improvement or maturity score is inferred.",
+    "schema_version": "siaes-compare/0.1",
+    "target_revisions": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "cccccccccccccccccccccccccccccccccccccccc"
+    ]
+  },
+  "tree": {
+    "AGENTS.md": "# a\n",
+    "README.md": "# x\n",
+    "specs/001-a/spec.md": "# s\n",
+    "tests/test_a.py": "pass\n"
+  }
+}
