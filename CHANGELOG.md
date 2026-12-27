@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Fixed — change 705 (revalidation of change 702)
+
+- `guido compare` now rejects baselines of different target or evaluator
+  repositories. Validation rejects nested score, level or confidence keys,
+  missing repository identities, OBSERVED without evidence, non-text
+  limitations and an empty claim boundary. Rules come from 702; schema
+  `siaes-baseline/0.1` is unchanged.
+- Discloses that PR #11 merged with INV-SDD-001 failing; its history and
+  the 702 specification files are not edited.
+
 ### Added — change 704 (agent evaluation contract 1.0, proposed)
 
 - `guido agent-eval catalog | validate | compare`: read-only, stdlib-only
