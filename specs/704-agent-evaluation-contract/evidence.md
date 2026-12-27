@@ -74,7 +74,7 @@ python scripts/verify_repository.py
 ```
 
 - Python 3.10.20 (uv-managed venv), Linux. Same Python minor as CI.
-- Before change, clean clone of main `d44f6c64`: 21 tests OK; verifier `PASS: 4 JSON files, 1 diagnostic reports, 41 Markdown files`.
+- Before change, clean clone of main `d44f6c64`: 21 tests OK; verifier `PASS: 3 JSON files, 1 diagnostic reports, 34 Markdown files` (3 + 18 new JSON = 21; 34 + 10 new Markdown = 44).
 - After change, clean clone of this branch: 43 tests OK; verifier `PASS: 21 JSON files, 1 diagnostic reports, 44 Markdown files`.
 - Correction: an earlier draft of this file gave counts taken in the working copy, which also contained the uncommitted `.specify/` and `.claude/skills/` folders. The clean-clone figures above replace them.
 
