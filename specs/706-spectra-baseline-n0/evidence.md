@@ -38,7 +38,7 @@ Every row also carries the independence limitation: one reviewer, not independen
 
 1. `1a8f453` planning Markdown only.
 2. `5f30904` baseline data (JSON, Markdown, inventory).
-3. Test commit.
+3. `c6037d1` test.
 4. This evidence and CHANGELOG.
 
 `git diff main -- src/` is empty (FR-009).
