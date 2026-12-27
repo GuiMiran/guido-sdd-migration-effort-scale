@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "agent": "sdd-auditor",
+  "agent_version": "0.1.0",
+  "repository": {
+    "path": "/tmp/spectra-n0",
+    "commit": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+    "files_inspected": 464
+  },
+  "scope": "Repository file presence only; observed does not imply quality or enforcement.",
+  "checks": [
+    {
+      "id": "project_readme",
+      "dimension": "documentation",
+      "label": "Project README",
+      "status": "observed",
+      "evidence": [
+        "README.md"
+      ],
+      "evidence_count": 1,
+      "recommendation": null
+    },
+    {
+      "id": "specifications",
+      "dimension": "documentation",
+      "label": "Versioned specifications",
+      "status": "observed",
+      "evidence": [
+        ".spectra/prompt-evolution/state.json",
+        "docs/ejemplos/contabilidad/specs/00-index.md",
+        "docs/ejemplos/contabilidad/specs/01-glosario.md",
+        "docs/ejemplos/contabilidad/specs/02-historias.md",
+        "docs/ejemplos/contabilidad/specs/03-reglas-negocio.md",
+        "docs/ejemplos/contabilidad/specs/04-invariantes.md",
+        "docs/ejemplos/contabilidad/specs/05-contratos.md",
+        "docs/ejemplos/contabilidad/specs/06-politicas.md",
+        "docs/ejemplos/contabilidad/specs/07-eventos.md",
+        "docs/ejemplos/contabilidad/specs/08-agentes.md",
+        "docs/ejemplos/contabilidad/specs/09-skills.md",
+        "docs/ejemplos/contabilidad/specs/10-workflows.md",
+        "docs/ejemplos/contabilidad/specs/11-criterios-aceptacion.md",
+        "docs/ejemplos/contabilidad/specs/12-trace.md",
+        "docs/ejemplos/contabilidad/specs/SPEC-INDEX.md",
+        "docs/ejemplos/facturacion/specs/00-index.md",
+        "docs/ejemplos/facturacion/specs/01-glosario.md",
+        "docs/ejemplos/facturacion/specs/02-historias.md",
+        "docs/ejemplos/facturacion/specs/03-reglas-negocio.md",
+        "docs/ejemplos/facturacion/specs/04-invariantes.md"
+      ],
+      "evidence_count": 115,
+      "recommendation": null
+    },
+    {
+      "id": "contribution_policy",
+      "dimension": "governance",
+      "label": "Contribution guidance",
+      "status": "observed",
+      "evidence": [
+        "CONTRIBUTING.md",
+        "test/fixtures/harness-audits/agent-fail/CONTRIBUTING.md",
+        "test/fixtures/harness-audits/agent-pass/CONTRIBUTING.md"
+      ],
+      "evidence_count": 3,
+      "recommendation": null
+    },
+    {
+      "id": "security_policy",
+      "dimension": "governance",
+      "label": "Security policy",
+      "status": "no_evidence",
+      "evidence": [],
+      "evidence_count": 0,
+      "recommendation": "Document security reporting in SECURITY.md."
+    },
+    {
+      "id": "ci_workflow",
+      "dimension": "automation",
+      "label": "CI workflow",
+      "status": "observed",
+      "evidence": [
+        ".github/workflows/a1-recorded-integration.yml",
+        ".github/workflows/ecosystem-observe.yml",
+        ".github/workflows/external-runtime-evaluation.yml",
+        ".github/workflows/mother-prompt-evaluation.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/sdd-change.yml",
+        ".github/workflows/sdd-gate.yml",
+        ".github/workflows/spectra-validate.yml"
+      ],
+      "evidence_count": 8,
+      "recommendation": null
+    },
+    {
+      "id": "tests",
+      "dimension": "quality",
+      "label": "Versioned tests",
+      "status": "observed",
+      "evidence": [
+        "test/a1-contracts.test.js",
+        "test/a1-projection.test.js",
+        "test/agent-farm-web.test.js",
+        "test/agent-governance.test.js",
+        "test/agent-instructions-audit.test.js",
+        "test/agent-runtime.test.js",
+        "test/allure-aggregator.test.js",
+        "test/apm-registry.test.js",
+        "test/azure-task-audit.test.js",
+        "test/best-of-n.test.js",
+        "test/brief-controls.test.js",
+        "test/cli.agent.test.js",
+        "test/cli.ingest-allure.test.js",
+        "test/cli.ingest-trx.test.js",
+        "test/cli.stage2.test.js",
+        "test/cli.trajectory.test.js",
+        "test/cli.verify.test.js",
+        "test/contract-controls.test.js",
+        "test/ecosystem.test.js",
+        "test/evidence-qualification.test.js"
+      ],
+      "evidence_count": 47,
+      "recommendation": null
+    },
+    {
+      "id": "agent_contract",
+      "dimension": "agents",
+      "label": "Agent instructions or contract",
+      "status": "observed",
+      "evidence": [
+        "AGENTS.md",
+        ".claude/agents/spectra-adopter.md",
+        ".claude/agents/spectra-auditor.md",
+        ".claude/agents/spectra-builder.md"
+      ],
+      "evidence_count": 4,
+      "recommendation": null
+    },
+    {
+      "id": "trace_map",
+      "dimension": "traceability",
+      "label": "Explicit trace mapping",
+      "status": "observed",
+      "evidence": [
+        "docs/architecture/decisions/0024-trace-source-roots.md",
+        "docs/ecosystem/traceability.md",
+        "docs/ejemplos/contabilidad/specs/12-trace.md",
+        "docs/ejemplos/facturacion/specs/12-trace.md",
+        "docs/ejemplos/proyectos-horas/specs/12-trace.md",
+        "docs/ejemplos/tesoreria/specs/12-trace.md",
+        "layers/12-trace.md",
+        "test/fixtures/mcp-project/.spectra/12-trace.md",
+        "test/fixtures/mcp-project-golden/trace-bad-config.json",
+        "test/fixtures/mcp-project-golden/trace-no-spectra.json",
+        "test/fixtures/mcp-project-golden/trace-src.json",
+        "test/fixtures/mcp-project-golden/trace.json"
+      ],
+      "evidence_count": 12,
+      "recommendation": null
+    }
+  ],
+  "summary": {
+    "observed": 7,
+    "no_evidence": 1
+  },
+  "guido_scale": {
+    "organizational_level": null,
+    "migration_effort": null,
+    "reason": "Process, culture, adoption and actual practices require human assessment."
+  }
+}

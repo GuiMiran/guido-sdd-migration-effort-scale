@@ -1,0 +1,118 @@
+{
+  "assessment": {
+    "exclusions": [
+      "CLI and library code",
+      "tests",
+      "website and catalog pages",
+      "docs/ejemplos/saas-facturacion",
+      "other repositories"
+    ],
+    "protocol": "calibration-v0.1",
+    "rubric": "GUIDO-v0.1",
+    "scope": "spectra-specification-product-v1",
+    "scope_paths": [
+      "layers/",
+      "SPECTRA-PROMPT.md",
+      "docs/ejemplos/contabilidad/specs/",
+      "docs/ejemplos/facturacion/specs/",
+      "docs/ejemplos/proyectos-horas/specs/",
+      "docs/ejemplos/tesoreria/specs/",
+      "docs/ejemplos/plataforma-modular/"
+    ],
+    "selection": "The artefacts SPECTRA presents as its specification product."
+  },
+  "captured": "2026-12-27",
+  "claim_boundary": "Diagnostic evidence only; not certification, not a GUIDO level, and not proof of AGI or general agent capability. N0 records what cannot yet be claimed.",
+  "evaluator": {
+    "repository": "GuiMiran/guido-sdd-migration-effort-scale",
+    "revision": "95adda7760e11d6ed4627effc0677f6c13fd1acd"
+  },
+  "generation": "N0",
+  "independence": {
+    "independent": false,
+    "note": "The evaluating session (Claude) authored part of SPECTRA's content in earlier sessions. No second reviewer.",
+    "reviewers": 1
+  },
+  "inventory": {
+    "command": "PYTHONPATH=src python -m guido_auditor.cli audit /tmp/spectra-n0 --output-dir <out>",
+    "evaluator_revision": "95adda7760e11d6ed4627effc0677f6c13fd1acd",
+    "files": {
+      "audit.json": "3202b327a22660796da32f66a3f22565ca939209292c3656036b6b3145e0a2e7",
+      "audit.md": "2da56a7c40fe1557e3ed03ab30903871fb16d34e369200be7a0f71272b81202b"
+    },
+    "interpretation": "Presence only: observed 7/8, no evidence 1/8 (security policy). Not a quality signal.",
+    "reproduced": "2 of 2 fresh clones produced identical bytes on 2026-12-27",
+    "target_path": "/tmp/spectra-n0",
+    "tool": "guido audit"
+  },
+  "observations": {
+    "domain_extraction": {
+      "evidence": [
+        "inventory:baselines/spectra/n0/audit.json (presence only)"
+      ],
+      "limitations": [
+        "No frozen input package and no independent decision review separating explicit rules, guesses and missing knowledge.",
+        "Several fiscal and regulatory rules in the example specs are self-marked as unverified.",
+        "One reviewer only, and it is not independent of SPECTRA's authorship; calibration-v0.1 requires two independent reviewers."
+      ],
+      "status": "NOT_ASSESSED"
+    },
+    "invariant_coverage": {
+      "evidence": [
+        "inventory:baselines/spectra/n0/audit.json (presence only)"
+      ],
+      "limitations": [
+        "No reviewed mandatory-rule inventory and no challenge or seeded-fault outcomes for this scope.",
+        "One reviewer only, and it is not independent of SPECTRA's authorship; calibration-v0.1 requires two independent reviewers."
+      ],
+      "status": "NOT_ASSESSED"
+    },
+    "reconstructability": {
+      "evidence": [],
+      "limitations": [
+        "No frozen, isolated reconstruction trial was run for this scope at this revision.",
+        "An unrun trial is NOT_TESTED, not a behavioural failure (calibration-v0.1)."
+      ],
+      "status": "NOT_TESTED"
+    },
+    "spec_coverage": {
+      "evidence": [
+        "inventory:baselines/spectra/n0/audit.json (presence only)"
+      ],
+      "limitations": [
+        "No owner-approved, independently reviewed obligation inventory exists for this scope (calibration-v0.1).",
+        "No denominator of obligations, so missing clauses cannot be counted.",
+        "One reviewer only, and it is not independent of SPECTRA's authorship; calibration-v0.1 requires two independent reviewers.",
+        "The guido audit inventory shows file presence only; presence is not quality."
+      ],
+      "status": "NOT_ASSESSED"
+    },
+    "spec_quality": {
+      "evidence": [
+        "inventory:baselines/spectra/n0/audit.json (presence only)"
+      ],
+      "limitations": [
+        "No review of clauses for ambiguity, contradiction or testability has been performed with a stated method.",
+        "One reviewer only, and it is not independent of SPECTRA's authorship; calibration-v0.1 requires two independent reviewers.",
+        "The guido audit inventory shows file presence only; presence is not quality."
+      ],
+      "status": "NOT_ASSESSED"
+    },
+    "traceability": {
+      "evidence": [
+        "inventory:baselines/spectra/n0/audit.json (presence only)"
+      ],
+      "limitations": [
+        "Trace files exist (e.g. docs/ejemplos/contabilidad/specs/12-trace.md) but no link from a named obligation to a change and an executed check was verified at this revision.",
+        "A trace declaration is not an attestation (SCALE.md).",
+        "One reviewer only, and it is not independent of SPECTRA's authorship; calibration-v0.1 requires two independent reviewers."
+      ],
+      "status": "NOT_ASSESSED"
+    }
+  },
+  "schema_version": "siaes-baseline/0.1",
+  "target": {
+    "repository": "GuiMiran/spectra",
+    "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145"
+  }
+}
