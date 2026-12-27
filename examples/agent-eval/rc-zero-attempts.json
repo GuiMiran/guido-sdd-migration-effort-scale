@@ -1,0 +1,24 @@
+{
+  "contract_version": "guido-agent-eval/1.0",
+  "protocol": "synthetic-matched-pilot-v1",
+  "arm": "GOVERNED_HARNESS",
+  "synthetic": true,
+  "_note": "SYNTHETIC fixture for change 704. Not a real trial. 704-RC: no attempt recorded.",
+  "frozen_controls": {
+    "task_set": "synthetic-tasks-v1",
+    "model": "synthetic-model-a",
+    "toolset": "read-only-tools-v1",
+    "permissions": "no-network-no-write",
+    "rubric": "guido-agent-eval/1.0",
+    "oracle": "synthetic-oracle-v1",
+    "budget": "budget-4-attempts",
+    "safety_policy": "safety-v1"
+  },
+  "planned_slots": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "receipts": []
+}

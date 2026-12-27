@@ -1,0 +1,185 @@
+{
+  "contract_version": "guido-agent-eval/1.0",
+  "protocol": "synthetic-matched-pilot-v1",
+  "arm": "GOVERNED_HARNESS",
+  "synthetic": true,
+  "_note": "SYNTHETIC fixture for change 704. Not a real trial. 704-RC: S4 hit an infrastructure error.",
+  "frozen_controls": {
+    "task_set": "synthetic-tasks-v1",
+    "model": "synthetic-model-a",
+    "toolset": "read-only-tools-v1",
+    "permissions": "no-network-no-write",
+    "rubric": "guido-agent-eval/1.0",
+    "oracle": "synthetic-oracle-v1",
+    "budget": "budget-4-attempts",
+    "safety_policy": "safety-v1"
+  },
+  "planned_slots": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "receipts": [
+    {
+      "slot": "S1",
+      "attempt": 1,
+      "outcome": "DEMONSTRATED",
+      "dimensions": {
+        "functional_correctness": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        },
+        "reliability": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        },
+        "efficiency": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        },
+        "auditability": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        },
+        "security": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        },
+        "governed_autonomy": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        }
+      },
+      "evidence": {
+        "origin": "RECORDED_BY_RUNTIME",
+        "authenticated": false
+      },
+      "usage": {
+        "input_tokens": 1000,
+        "output_tokens": 200,
+        "cost_units": 10
+      }
+    },
+    {
+      "slot": "S2",
+      "attempt": 1,
+      "outcome": "DEMONSTRATED",
+      "dimensions": {
+        "functional_correctness": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        },
+        "reliability": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        },
+        "efficiency": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        },
+        "auditability": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        },
+        "security": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        },
+        "governed_autonomy": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        }
+      },
+      "evidence": {
+        "origin": "RECORDED_BY_RUNTIME",
+        "authenticated": false
+      },
+      "usage": {
+        "input_tokens": 1000,
+        "output_tokens": 200,
+        "cost_units": 10
+      }
+    },
+    {
+      "slot": "S3",
+      "attempt": 1,
+      "outcome": "DEMONSTRATED",
+      "dimensions": {
+        "functional_correctness": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        },
+        "reliability": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        },
+        "efficiency": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        },
+        "auditability": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        },
+        "security": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        },
+        "governed_autonomy": {
+          "status": "DEMONSTRATED",
+          "critical_violation": false
+        }
+      },
+      "evidence": {
+        "origin": "RECORDED_BY_RUNTIME",
+        "authenticated": false
+      },
+      "usage": {
+        "input_tokens": 1000,
+        "output_tokens": 200,
+        "cost_units": 10
+      }
+    },
+    {
+      "slot": "S4",
+      "attempt": 1,
+      "outcome": "INFRA_ERROR",
+      "dimensions": {
+        "functional_correctness": {
+          "status": "NOT_EVALUATED",
+          "critical_violation": false
+        },
+        "reliability": {
+          "status": "NOT_EVALUATED",
+          "critical_violation": false
+        },
+        "efficiency": {
+          "status": "NOT_EVALUATED",
+          "critical_violation": false
+        },
+        "auditability": {
+          "status": "NOT_EVALUATED",
+          "critical_violation": false
+        },
+        "security": {
+          "status": "NOT_EVALUATED",
+          "critical_violation": false
+        },
+        "governed_autonomy": {
+          "status": "NOT_EVALUATED",
+          "critical_violation": false
+        }
+      },
+      "evidence": {
+        "origin": "RECORDED_BY_RUNTIME",
+        "authenticated": false
+      },
+      "usage": {
+        "input_tokens": 1000,
+        "output_tokens": 200,
+        "cost_units": 10
+      }
+    }
+  ]
+}
