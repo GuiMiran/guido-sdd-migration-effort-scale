@@ -8,9 +8,13 @@ Freeze the target repository and record its full commit SHA. Freeze the GUIDO ev
 
 The baseline deliberately has no aggregate score or maturity level. File presence is evidence inventory, not proof of quality.
 
+### Rules enforced (change 705)
+
+A baseline is rejected when `target.repository` or `evaluator.repository` is missing or not `owner/name`, when a `score`, `level` or `confidence_percentage` key appears anywhere, when a dimension is `OBSERVED` without evidence, when evidence or limitations are not lists of text, or when `claim_boundary` is empty. These rules were already required by change 702; change 705 made the code enforce them.
+
 ## N=0 → N=1
 
-Compare only assessments with the same scope, rubric, protocol and evaluator revision:
+Compare only assessments with the same target repository, evaluator repository and revision, scope, rubric and protocol:
 
 ```sh
 guido compare baseline-n0.json baseline-n1.json
