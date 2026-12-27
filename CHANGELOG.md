@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added — change 706 (SPECTRA baseline N=0)
+
+- `baselines/spectra/n0/`: first pinned SIAES N=0 for SPECTRA @ 707be422,
+  evaluator @ 95adda77. Five dimensions NOT_ASSESSED, reconstructability
+  NOT_TESTED, with the missing evidence named per dimension. The guido audit
+  inventory is stored unchanged and reproduced byte-for-byte twice.
+- No evaluator code change.
+
 ### Fixed — change 705 (revalidation of change 702)
 
 - `guido compare` now rejects baselines of different target or evaluator
