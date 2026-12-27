@@ -1,0 +1,126 @@
+{
+  "protocol": "calibration-v0.1/two-agent-blind-v1",
+  "assembled": "2026-12-27",
+  "files": [
+    {
+      "path": "INSTRUCTIONS.md",
+      "source": "specs/707-tesoreria-two-agent-review (this change)",
+      "revision": null,
+      "sha256": "7a8440dd81b2292165e1d26a17689cd4cd71019be98cd5e356ca9506e09d347e"
+    },
+    {
+      "path": "inventory.md",
+      "source": "specs/707-tesoreria-two-agent-review (this change)",
+      "revision": null,
+      "sha256": "5b5fd783b47cc4ee03a5feb1df14323b389361e2e4e4f460929a2825c82dd34e"
+    },
+    {
+      "path": "policy/SCALE.md",
+      "source": "GuiMiran/guido-sdd-migration-effort-scale",
+      "revision": "95adda7760e11d6ed4627effc0677f6c13fd1acd",
+      "sha256": "e2a1406d37bfd0140e4f8591d0553c02a684ed3ec917e8ef58bf67015aab5a6f"
+    },
+    {
+      "path": "policy/calibration-v0.1.md",
+      "source": "GuiMiran/guido-sdd-migration-effort-scale",
+      "revision": "95adda7760e11d6ed4627effc0677f6c13fd1acd",
+      "sha256": "417eecb3f18ca57669db406dd254157a7a98a0c8339e134865186fe582a41e0d"
+    },
+    {
+      "path": "policy/report-schema.json",
+      "source": "GuiMiran/guido-sdd-migration-effort-scale",
+      "revision": "95adda7760e11d6ed4627effc0677f6c13fd1acd",
+      "sha256": "41a13ec6cdbeceb53a1f1ebdf0fffafce94b68cc7dd1eb22707fa62805d0fe2c"
+    },
+    {
+      "path": "policy/review.md",
+      "source": "GuiMiran/guido-sdd-migration-effort-scale",
+      "revision": "95adda7760e11d6ed4627effc0677f6c13fd1acd",
+      "sha256": "be0011515677b7771800bf38321e33b89529daa65b7dc7a97fd5cc34dbe26d52"
+    },
+    {
+      "path": "target/00-index.md",
+      "source": "GuiMiran/spectra",
+      "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+      "sha256": "f6bd75eb71e5c5a993f66ffec0db2669a7e88c2ae1a18220e72bafd942f8a38f"
+    },
+    {
+      "path": "target/01-glosario.md",
+      "source": "GuiMiran/spectra",
+      "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+      "sha256": "4f9c9bd5e05f801f36cc0769233b917a5424041929ee5b4222ad27864c6007d5"
+    },
+    {
+      "path": "target/02-historias.md",
+      "source": "GuiMiran/spectra",
+      "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+      "sha256": "f398285b0e7e86f3c01e733001f932b3639bb8eaac591cccae39ed22bb7ba80c"
+    },
+    {
+      "path": "target/03-reglas-negocio.md",
+      "source": "GuiMiran/spectra",
+      "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+      "sha256": "fd1a3048c70c08e2dc6b23b92ce62336d4e1bcf9e22b0928277886bd5e13d762"
+    },
+    {
+      "path": "target/04-invariantes.md",
+      "source": "GuiMiran/spectra",
+      "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+      "sha256": "dc4ba3a0fa9131b22fc54814287c43693edddc2f19a6f3172348239e95596811"
+    },
+    {
+      "path": "target/05-contratos.md",
+      "source": "GuiMiran/spectra",
+      "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+      "sha256": "bfac1a976ab0a465b760de1e72438645a6da574117add33cf82d82272656c72e"
+    },
+    {
+      "path": "target/06-politicas.md",
+      "source": "GuiMiran/spectra",
+      "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+      "sha256": "277a018c1a35a3b03d01e6d952343c43720d9bed31b562e30244157663413431"
+    },
+    {
+      "path": "target/07-eventos.md",
+      "source": "GuiMiran/spectra",
+      "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+      "sha256": "a76402bce257182b6f00a4991a8050d998258166bb2c5700b5b97be10ce4192d"
+    },
+    {
+      "path": "target/08-agentes.md",
+      "source": "GuiMiran/spectra",
+      "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+      "sha256": "133a35bfede6c6b1e84552030a3dd2ce6fd484584e5e83eae251f874f154a556"
+    },
+    {
+      "path": "target/09-skills.md",
+      "source": "GuiMiran/spectra",
+      "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+      "sha256": "df290e53f935a32514dcc552040c6c1c37b9b7dff474f31acd9010f8f4c3ea72"
+    },
+    {
+      "path": "target/10-workflows.md",
+      "source": "GuiMiran/spectra",
+      "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+      "sha256": "38e9edde9b57c60c7ce2b3cbb9ab2ba98c6fae23da06de6af469f6830260af1c"
+    },
+    {
+      "path": "target/11-criterios-aceptacion.md",
+      "source": "GuiMiran/spectra",
+      "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+      "sha256": "4864edb651d809b55884304aa2bbb00ae7330271bafc87a522edc0aecb831eaa"
+    },
+    {
+      "path": "target/12-trace.md",
+      "source": "GuiMiran/spectra",
+      "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+      "sha256": "f37ecf7103ba63cf5889651a5a18fcd5886b1fae19d0ac63cad7ed15a3391541"
+    },
+    {
+      "path": "target/SPEC-INDEX.md",
+      "source": "GuiMiran/spectra",
+      "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+      "sha256": "07f07bcbfb55f0f103f392b4ce6195e4b1b13d828de81f9ebfcdba87e1dbd379"
+    }
+  ]
+}
