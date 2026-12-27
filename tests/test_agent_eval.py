@@ -187,9 +187,12 @@ class CompareTests(unittest.TestCase):  # US3 · T020
     def test_three_matched_arms(self):
         result = ae.compare([ae.load(FIX / f"{n}.json") for n in self.ARMS])
         self.assertEqual(sorted(result["arms"]), ["GOVERNED_HARNESS", "NO_EXTRA_HARNESS", "SDD_ONLY"])
-        text = json.dumps(result)
-        for forbidden in ("total", "rank", "winner", "score", "weighted"):
-            self.assertNotIn(forbidden, text.lower())
+        self.assertEqual(set(result), {"contract_version", "protocol", "frozen_controls", "arms", "note", "authentication"})
+        text = json.dumps(result).lower()
+        for forbidden in ("rank", "winner", "score", "weighted", "best"):
+            self.assertNotIn(forbidden, text)
+        for arm in result["arms"].values():  # "total" exists only as a per-arm attempt count
+            self.assertEqual(set(arm), {"attempts", "slots", "metrics", "dimensions", "usage", "posture"})
         self.assertEqual(result["arms"]["NO_EXTRA_HARNESS"]["attempts"]["functional_failures"], 1)
 
     def test_changed_model_is_not_comparable(self):
