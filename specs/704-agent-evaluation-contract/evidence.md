@@ -74,8 +74,9 @@ python scripts/verify_repository.py
 ```
 
 - Python 3.10.20 (uv-managed venv), Linux. Same Python minor as CI.
-- Before change (main `d44f6c64`): 21 tests OK; verifier `PASS: 10 JSON files, 1 diagnostic reports, 57 Markdown files`.
-- After change (local, uncommitted Spec Kit folders present): 43 tests OK; verifier PASS. The JSON/Markdown counts locally include the uncommitted `.specify/` folder, so they differ from CI.
+- Before change, clean clone of main `d44f6c64`: 21 tests OK; verifier `PASS: 4 JSON files, 1 diagnostic reports, 41 Markdown files`.
+- After change, clean clone of this branch: 43 tests OK; verifier `PASS: 21 JSON files, 1 diagnostic reports, 44 Markdown files`.
+- Correction: an earlier draft of this file gave counts taken in the working copy, which also contained the uncommitted `.specify/` and `.claude/skills/` folders. The clean-clone figures above replace them.
 
 ## Spec Kit (704-05)
 
