@@ -1,0 +1,23 @@
+{
+  "protocol": "calibration-v0.1/two-agent-blind-v1",
+  "packet_manifest": "baselines/spectra/tesoreria-n0/packet-manifest.json",
+  "runs": [
+    {
+      "reviewer": "A",
+      "provider": "Anthropic",
+      "model": "Claude Sonnet (subagent launched from the builder's Claude Code session, fresh context)",
+      "date": "2026-12-27",
+      "attempts": 1,
+      "valid": true,
+      "sha256": "74db6493111f3eb0ac8f69ffdc03d1463d29e3270f80b95e23a58638913f54c3",
+      "isolation": "Read-only copy of the packet at /tmp/review-a/packet; instructed, not enforced. Self-reported files opened: the 20 packet files and its own output only.",
+      "builder_check": "Schema valid (jsonschema Draft 2020-12); all cited evidence paths exist in the packet."
+    },
+    {
+      "reviewer": "B",
+      "provider": "OpenAI",
+      "model": "Codex (run by the owner)",
+      "status": "PENDING"
+    }
+  ]
+}

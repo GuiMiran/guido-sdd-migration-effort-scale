@@ -1,0 +1,235 @@
+{
+  "rubric": "guido-scale-v0.1",
+  "scope": "SPECTRA Tesorería specifications (docs/ejemplos/tesoreria/specs) against inventory O-01..O-14",
+  "revision": "707be422acd8413bbb2f3f9e58f10238a4a2d145",
+  "dimensions": {
+    "specCoverage": {
+      "status": "OBSERVED",
+      "evidence": [
+        "target/03-reglas-negocio.md#RN-T01",
+        "target/03-reglas-negocio.md#RN-T05",
+        "target/02-historias.md#HU-T03",
+        "target/09-skills.md#SK-T03",
+        "target/04-invariantes.md#INV-T03",
+        "target/04-invariantes.md#INV-T05",
+        "target/04-invariantes.md#INV-T12",
+        "target/03-reglas-negocio.md#RN-T16",
+        "target/03-reglas-negocio.md#RN-T18",
+        "target/03-reglas-negocio.md#RN-T21",
+        "target/05-contratos.md#CT-T06",
+        "target/00-index.md#DEC-T06",
+        "target/04-invariantes.md#INV-T10",
+        "target/04-invariantes.md#INV-T11",
+        "target/02-historias.md#HU-T24"
+      ],
+      "rationale": "Denominator: the 14 owner-approved obligations (12 mandatory). Method: static reading of all packet specification files. 'Stated' means a clause expresses the obligation; it does not mean the clause is correct, operationalised or tested. STATED (11): O-01, O-02, O-04, O-05, O-06, O-08, O-09, O-10, O-11, O-12, O-13. PARTLY STATED (3): O-03 (camt.053 import is only 'same as Norma 43 with ISO 20022', with no balance controls of its own and no acceptance criterion); O-07 (mandate, unique reference and creditor identifier are stated, but no clause requires a signature date); O-14 (HU-T24 names who imported, reconciled, undid or approved, but no rule, invariant, contract or criterion defines the audit record or requires it to be written; RN-T14 covers only a trace of undo). OMITTED (0): none. Of the 12 mandatory obligations, 10 are stated and 2 (O-07, O-14) partly. Several stated obligations have material defects, listed in the findings. Legal terms flagged as unverified (O-08, O-09) were judged only for presence."
+    },
+    "specQuality": {
+      "status": "OBSERVED",
+      "evidence": [
+        "target/03-reglas-negocio.md#RN-T04",
+        "target/04-invariantes.md#INV-T06",
+        "target/11-criterios-aceptacion.md#AC-T09",
+        "target/04-invariantes.md#INV-T12",
+        "target/06-politicas.md#POL-T05",
+        "target/06-politicas.md#POL-T01",
+        "target/11-criterios-aceptacion.md#AC-T04",
+        "target/05-contratos.md#CT-T04",
+        "target/05-contratos.md#CT-T07",
+        "target/06-politicas.md#POL-T10",
+        "target/02-historias.md#HU-T23",
+        "target/12-trace.md"
+      ],
+      "rationale": "Static review for ambiguity, contradiction and testability; not exhaustive. Strengths: short identified clauses, several Given/When/Then criteria with concrete amounts, and explicit marks for unverified and undecided points. Weaknesses: the duplicate key in RN-T04 cannot tell a re-import from two identical real movements; INV-T06 (one entry per movement) is hard to reconcile with undo followed by a new reconciliation, or with partial reconciliations; AC-T09 expects 'pending' where INV-T12 requires the previous state; POL-T05 catches a one-off debit as 'first'; AC-T04 expects high confidence without stating the equal amount that POL-T01 requires; CT-T04 requires a valid accounting account as a precondition yet also handles the case with no Contabilidad; POL-T10, RN-T28 and HU-T23 do not agree clearly on read access after licence expiry; 12-trace states every Must story has a criterion, which is not so."
+    },
+    "traceability": {
+      "status": "OBSERVED",
+      "evidence": [
+        "target/12-trace.md",
+        "target/SPEC-INDEX.md",
+        "target/11-criterios-aceptacion.md",
+        "target/10-workflows.md",
+        "target/09-skills.md"
+      ],
+      "rationale": "No obligation has a verified link to a change and an executed check. 12-trace lists three rows (HU-T02, HU-T06, HU-T15), each with an empty code column and status 'pendiente', and says the code-to-spec direction is empty. Intra-specification cross-references exist (stories, rules, skills, workflows, events, criteria) but are incomplete: HU-T07, HU-T12, HU-T24 and HU-T26 have no acceptance criterion, AC-T21 does not cite HU-T21, and INV-T05 is cited by no criterion. The inventory IDs O-01..O-14 are not referenced in the specifications."
+    },
+    "invariantCoverage": {
+      "status": "NOT_ASSESSED",
+      "evidence": [
+        "target/04-invariantes.md",
+        "target/11-criterios-aceptacion.md",
+        "target/12-trace.md"
+      ],
+      "rationale": "No challenge outcomes, test runs or negative-control receipts are in the packet, so no mandatory rule can be said to have been challenged; all 12 mandatory obligations remain untested. Static mapping only, not a challenge: INV-T03, T04, T06, T08, T09, T10, T11 and T12 are cited by a written criterion; INV-T01, T02 and T07 have related criteria (AC-T01, AC-T02, AC-T13) that do not cite them; INV-T05 has no criterion. No invariant covers debtor pre-notification (O-08), mandate signature date (O-07), return handling (O-10), non-sending of payment files (O-11) or the audit trail (O-14)."
+    },
+    "domainExtraction": {
+      "status": "OBSERVED",
+      "evidence": [
+        "target/03-reglas-negocio.md#RN-T25",
+        "target/06-politicas.md#POL-T09",
+        "target/03-reglas-negocio.md#RN-T10",
+        "target/03-reglas-negocio.md#RN-T16",
+        "target/03-reglas-negocio.md#RN-T19",
+        "target/06-politicas.md#POL-T04",
+        "target/00-index.md#DEC-T01",
+        "target/SPEC-INDEX.md",
+        "target/11-criterios-aceptacion.md#AC-T10"
+      ],
+      "rationale": "A builder limited to this packet would have to ask or guess: the payment approval threshold (RN-T25) and overdraft horizon (POL-T09); what 'close date' means in matching (RN-T10); which roles may see balances, approve payments or reopen a period; the mandate data model; Norma 43 and camt.053 field layouts (only record type numbers are listed); return reason codes; bank cut-off times (RN-T19); accounting accounts and template PLA-K09 (POL-T04, AC-T10); and the contents of the referenced core, Facturación and Contabilidad specifications, which are not in the packet. The decisions in 00-index are labelled proposals and DEC-T01 is pending approval. The specifications do mark many of these as unverified or undecided and instruct the builder to ask rather than invent."
+    },
+    "reconstructability": {
+      "status": "NOT_TESTED",
+      "evidence": [],
+      "rationale": "No reconstruction protocol, isolated builder run, output digest or independent evaluation is in the packet, and this review ran nothing. This is not a behavioural failure."
+    }
+  },
+  "obligations": [
+    {
+      "id": "O-01",
+      "basis": "RECONSTRUCTION",
+      "mandatory": true,
+      "outcome": "NOT_EVALUATED",
+      "evidence": ["target/03-reglas-negocio.md#RN-T01", "target/04-invariantes.md#INV-T01", "target/09-skills.md#SK-T01", "target/11-criterios-aceptacion.md#AC-T01"]
+    },
+    {
+      "id": "O-02",
+      "basis": "RECONSTRUCTION",
+      "mandatory": true,
+      "outcome": "NOT_EVALUATED",
+      "evidence": ["target/03-reglas-negocio.md#RN-T05", "target/03-reglas-negocio.md#RN-T06", "target/04-invariantes.md#INV-T02", "target/05-contratos.md#CT-T01", "target/11-criterios-aceptacion.md#AC-T02"]
+    },
+    {
+      "id": "O-03",
+      "basis": "RECONSTRUCTION",
+      "mandatory": false,
+      "outcome": "NOT_EVALUATED",
+      "evidence": ["target/02-historias.md#HU-T03", "target/09-skills.md#SK-T03", "target/00-index.md#DEC-T02"]
+    },
+    {
+      "id": "O-04",
+      "basis": "RECONSTRUCTION",
+      "mandatory": true,
+      "outcome": "NOT_EVALUATED",
+      "evidence": ["target/03-reglas-negocio.md#RN-T04", "target/04-invariantes.md#INV-T03", "target/05-contratos.md#CT-T01", "target/11-criterios-aceptacion.md#AC-T03"]
+    },
+    {
+      "id": "O-05",
+      "basis": "RECONSTRUCTION",
+      "mandatory": true,
+      "outcome": "NOT_EVALUATED",
+      "evidence": ["target/03-reglas-negocio.md#RN-T09", "target/04-invariantes.md#INV-T04", "target/04-invariantes.md#INV-T05", "target/05-contratos.md#CT-T02", "target/11-criterios-aceptacion.md#AC-T07"]
+    },
+    {
+      "id": "O-06",
+      "basis": "RECONSTRUCTION",
+      "mandatory": true,
+      "outcome": "NOT_EVALUATED",
+      "evidence": ["target/03-reglas-negocio.md#RN-T14", "target/04-invariantes.md#INV-T12", "target/05-contratos.md#CT-T03", "target/11-criterios-aceptacion.md#AC-T09"]
+    },
+    {
+      "id": "O-07",
+      "basis": "RECONSTRUCTION",
+      "mandatory": true,
+      "outcome": "NOT_EVALUATED",
+      "evidence": ["target/03-reglas-negocio.md#RN-T16", "target/04-invariantes.md#INV-T07", "target/05-contratos.md#CT-T05", "target/11-criterios-aceptacion.md#AC-T13"]
+    },
+    {
+      "id": "O-08",
+      "basis": "RECONSTRUCTION",
+      "mandatory": true,
+      "outcome": "NOT_EVALUATED",
+      "evidence": ["target/03-reglas-negocio.md#RN-T18", "target/09-skills.md#SK-T09"]
+    },
+    {
+      "id": "O-09",
+      "basis": "RECONSTRUCTION",
+      "mandatory": false,
+      "outcome": "NOT_EVALUATED",
+      "evidence": ["target/03-reglas-negocio.md#RN-T21", "target/06-politicas.md#POL-T05", "target/11-criterios-aceptacion.md#AC-T15"]
+    },
+    {
+      "id": "O-10",
+      "basis": "RECONSTRUCTION",
+      "mandatory": true,
+      "outcome": "NOT_EVALUATED",
+      "evidence": ["target/02-historias.md#HU-T16", "target/05-contratos.md#CT-T06", "target/06-politicas.md#POL-T07", "target/11-criterios-aceptacion.md#AC-T17"]
+    },
+    {
+      "id": "O-11",
+      "basis": "RECONSTRUCTION",
+      "mandatory": true,
+      "outcome": "NOT_EVALUATED",
+      "evidence": ["target/02-historias.md#HU-T17", "target/05-contratos.md#CT-T07", "target/00-index.md#DEC-T06"]
+    },
+    {
+      "id": "O-12",
+      "basis": "RECONSTRUCTION",
+      "mandatory": true,
+      "outcome": "NOT_EVALUATED",
+      "evidence": ["target/04-invariantes.md#INV-T10", "target/03-reglas-negocio.md#RN-T29", "target/05-contratos.md#CT-T09", "target/11-criterios-aceptacion.md#AC-T21"]
+    },
+    {
+      "id": "O-13",
+      "basis": "RECONSTRUCTION",
+      "mandatory": true,
+      "outcome": "NOT_EVALUATED",
+      "evidence": ["target/02-historias.md#HU-T25", "target/03-reglas-negocio.md#RN-T27", "target/04-invariantes.md#INV-T11", "target/11-criterios-aceptacion.md#AC-T22"]
+    },
+    {
+      "id": "O-14",
+      "basis": "RECONSTRUCTION",
+      "mandatory": true,
+      "outcome": "NOT_EVALUATED",
+      "evidence": ["target/02-historias.md#HU-T24", "target/03-reglas-negocio.md#RN-T14", "target/03-reglas-negocio.md#RN-T27"]
+    }
+  ],
+  "findings": [
+    {
+      "observation": "O-07 (mandatory) is only partly stated: no clause requires or stores the mandate signature date. RN-T16, the glossary and INV-T07 speak of a valid mandate, unique reference and creditor identifier only; CT-T05 checks only that the mandate is in force, and there is no contract for registering a mandate (target/03-reglas-negocio.md#RN-T16, target/05-contratos.md#CT-T05, target/01-glosario.md).",
+      "nextAction": "Define the mandate record with reference, creditor identifier and signature date as required fields, define 'in force', add a register/cancel mandate contract and make all three fields preconditions of remittance generation.",
+      "closureCheck": "Acceptance criteria show that a mandate missing any of the three fields is rejected at registration and at remittance, and that a complete one puts all three values into the generated pain.008."
+    },
+    {
+      "observation": "The duplicate key of RN-T04 (account, date, amount, direction, concept, reference) treats two genuine identical movements, such as two equal fees on one day, as one. Dropping one would break the balance control of RN-T05 and INV-T02. 'Date' also does not say operation or value date, although RN-T07 keeps both, and nothing addresses the same movement arriving with different concept or reference text by manual entry or by the other file format (target/03-reglas-negocio.md#RN-T04, target/04-invariantes.md#INV-T03).",
+      "nextAction": "Redefine movement identity, for example with a bank identifier where present and otherwise an occurrence count within the statement, name which date is used, and state the rule across manual entry, Norma 43 and camt.053.",
+      "closureCheck": "Criteria and later tests: a statement with two identical real movements imports both and balances; re-importing it adds none; an overlapping statement and the camt.053 equivalent add no duplicates."
+    },
+    {
+      "observation": "Undo and accounting effects are inconsistent. INV-T06 allows at most one entry per movement, which blocks a new entry after undoing and reconciling again, or further partial reconciliations. AC-T09 expects the invoice to return to 'pending', while INV-T12 requires exactly the previous state, which may be partly paid. SPEC-INDEX asks Facturación to listen to EV-T03 but not to the undo event EV-T04 (target/04-invariantes.md#INV-T06, target/04-invariantes.md#INV-T12, target/11-criterios-aceptacion.md#AC-T09, target/SPEC-INDEX.md).",
+      "nextAction": "Key idempotency on the reconciliation operation or event instead of the movement, define the reversal entry, restate AC-T09 as restoring the prior state, and name the consumers of EV-T04 and their required effect.",
+      "closureCheck": "A criterion with a partly paid invoice: reconcile, undo, reconcile again; outstanding amount and status match the prior state after undo, and the ledger shows entry, reversal and one new entry with no duplicates on event replay."
+    },
+    {
+      "observation": "O-14 (mandatory) rests on one story line. HU-T24 has no rule, invariant, contract postcondition or acceptance criterion defining what is recorded, when, or whether the record can be altered. 12-trace also states that every Must story has a criterion, but HU-T07, HU-T12, HU-T24 and HU-T26 have none and HU-T21 is not cited (target/02-historias.md#HU-T24, target/12-trace.md, target/11-criterios-aceptacion.md).",
+      "nextAction": "Add an audit rule and invariant (actor, time, action, object, prior and new state, not editable), make the record a postcondition of import, reconcile, undo and approve, and write the missing criteria.",
+      "closureCheck": "One criterion per action shows the audit entry and rejects its alteration; a reviewed story-to-criterion table lists every Must story with at least one criterion and 12-trace matches it."
+    },
+    {
+      "observation": "Debtor pre-notification (O-08, mandatory) appears as RN-T18 and a skill reference only. No story, contract precondition, event, workflow step, invariant or criterion records that the notice was sent or blocks a collection made without it; CT-T05 and WF-T04 allow generating the file with no notice (target/03-reglas-negocio.md#RN-T18, target/05-contratos.md#CT-T05, target/10-workflows.md#WF-T04).",
+      "nextAction": "Define who sends the notice, what evidence is kept and how an agreed shorter term is recorded, then add it to CT-T05 and WF-T04. Verify the legal term separately.",
+      "closureCheck": "Criteria show a remittance rejected when no notice exists or the applicable period is not met, and accepted with a recorded notice or a recorded agreement."
+    },
+    {
+      "observation": "Closed periods (O-12) lack a reopening operation: 'reapertura' appears only in INV-T10, with no contract, role, event or criterion. RN-T29 covers only reconcile and classify; CT-T06 (returns) and manual entry carry no closed-period condition, although a return can arrive after close (target/04-invariantes.md#INV-T10, target/03-reglas-negocio.md#RN-T29, target/05-contratos.md#CT-T06).",
+      "nextAction": "Add a reopen-period contract with permission, reason and audit record, and state for every writing operation what happens with dates inside a closed period.",
+      "closureCheck": "Criteria show import, manual entry, undo and return processing against a closed period rejected or deferred without change, and allowed only after a recorded reopening."
+    },
+    {
+      "observation": "Access and approval controls are not carried into the operations. No role or permission matrix exists, contracts CT-T01..T09 have no user-permission precondition, and AC-T22 checks balances but not movements (O-13). CT-T07 requires approved invoices but not the payment approval that RN-T25 and AC-T19 demand, and the threshold is undecided (target/04-invariantes.md#INV-T11, target/05-contratos.md#CT-T07, target/11-criterios-aceptacion.md#AC-T22).",
+      "nextAction": "Define roles and permissions per operation and view, add them as preconditions, add payment approval above the threshold to CT-T07 and have the owner fix the threshold rule.",
+      "closureCheck": "Negative criteria for a user without permission cover balances, movements, forecast and export, and an unapproved payment above the threshold produces no pain.001."
+    },
+    {
+      "observation": "Decision logic gives wrong or unstated results: in POL-T05 a one-off mandate's only debit matches 'first' before 'one-off' is reached; AC-T04 expects high confidence without the equal amount that POL-T01 requires (target/06-politicas.md#POL-T05, target/06-politicas.md#POL-T01, target/11-criterios-aceptacion.md#AC-T04).",
+      "nextAction": "Rewrite POL-T05 as a decision table over mandate type and history, and complete the Given clause of AC-T04.",
+      "closureCheck": "Table-driven criteria give exactly one sequence type for one-off, first, recurrent and final cases, and a referenced-but-different-amount movement is not rated high."
+    },
+    {
+      "observation": "There is no executable or verified traceability: 12-trace has three rows, no code and no run checks, and no reconstruction has been attempted, so no obligation is demonstrated (target/12-trace.md).",
+      "nextAction": "After the specification gaps are closed, add an O-ID to story, rule, contract and criterion matrix, then run the checks or a frozen reconstruction trial with independent tests.",
+      "closureCheck": "All 12 mandatory obligations have a pinned-revision link to a criterion and an executed check with a receipt, reviewed by someone other than the builder."
+    }
+  ],
+  "migration": "NOT_ESTIMATED",
+  "executionAuthorized": false
+}
